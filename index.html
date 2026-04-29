@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSU Campus Shuttle Tracking System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>BSU Campus Shuttle Tracking System</h1>
+    <p>Real-time shuttle tracking demo</p>
+  </header>
+
+  <main class="container">
+
+    <section class="user-dashboard">
+      <h2>User Dashboard</h2>
+
+      <div class="map">
+        <div class="route-line"></div>
+        <div class="route-line route-line-2"></div>
+        <div id="shuttle">🚌</div>
+        <div id="shuttle2">🚌</div>
+        <div class="stop stop1">Student Center</div>
+        <div class="stop stop2">Library</div>
+        <div class="stop stop3">Computer Science Building</div>
+        <div class="stop stop4">Parking Lot</div>
+      </div>
+
+      <div class="info-box">
+        <p><strong>Current Route:</strong> <span id="routeName">Campus Loop</span></p>
+        <label for="routeSelect"><strong>Select Route:</strong></label>
+<select id="routeSelect" onchange="changeRoute()">
+  <option value="Campus Loop">Campus Loop</option>
+  <option value="Express Route">Express Route</option>
+</select>
+        <p><strong>Next Stop:</strong> <span id="nextStop">Student Center</span></p>
+        <p><strong>ETA:</strong> <span id="eta">3 minutes</span></p>
+        <p><strong>Status:</strong> <span id="status">On Time</span></p>
+        <p><strong>Capacity:</strong> <span id="capacity">12 / 20 seats occupied</span></p>
+      </div>
+
+      <div class="alert-box">
+        <strong>Service Alert:</strong>
+        <p id="alertMessage">No current alerts.</p>
+      </div>
+    </section>
+
+    <section class="admin-dashboard">
+      <h2>Admin / Driver Controls</h2>
+
+      <button onclick="sendAlert()">Send Service Alert</button>
+      <button onclick="clearAlert()">Clear Alert</button>
+      <button onclick="updateRouteStatus()">Driver: Update Route Status</button>
+      <button onclick="reportIssue()">Driver: Report Service Issue</button>
+      <button onclick="toggleMovement()">Pause / Resume Shuttle</button>
+
+      <div class="admin-log">
+        <h3>System Activity Log</h3>
+        <ul id="logList">
+          <li>System started successfully.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Software Engineering Demo | BSU Campus Shuttle Tracking System</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<script src="script.js"></script>
+<button onclick="changeRoute()">Switch Route</button>
+<button onclick="toggleMovement()">Pause/Resume Shuttle</button>
