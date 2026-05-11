@@ -54,11 +54,30 @@ section {
   border-radius: 10px;
 }
 
+.route-line-2 {
+  position: absolute;
+  top: 135px;
+  left: 60px;
+  width: 80%;
+  height: 6px;
+  background: #f4b400;
+  border-radius: 10px;
+  opacity: 0.8;
+}
+
 #shuttle {
   position: absolute;
   top: 150px;
   left: 50px;
   font-size: 36px;
+  transition: left 0.5s ease;
+}
+
+#shuttle2 {
+  position: absolute;
+  top: 105px;
+  left: 50px;
+  font-size: 30px;
   transition: left 0.5s ease;
 }
 
@@ -92,6 +111,12 @@ section {
   left: 720px;
 }
 
+.active-stop {
+  background: #f4b400;
+  color: black;
+  border-color: #f4b400;
+}
+
 .info-box,
 .alert-box,
 .admin-log {
@@ -123,6 +148,15 @@ button:hover {
   background: #003b7a;
 }
 
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: 2px solid #002147;
+  font-size: 15px;
+}
+
 footer {
   text-align: center;
   background: #002147;
@@ -136,32 +170,6 @@ footer {
     grid-template-columns: 1fr;
   }
 }
-.active-stop {
-  background: #f4b400;
-  color: black;
-}
-.active-stop {
-  background: #f4b400;
-  color: black;
-  border-color: #f4b400;
-}
-select {
-  width: 100%;
-  padding: 10px;
-  margin-top: 8px;
-  border-radius: 8px;
-  border: 2px solid #002147;
-  font-size: 15px;
-}
-#shuttle2 {
-  position: absolute;
-  top: 105px;
-  left: 50px;
-  font-size: 30px;
-  transition: left 0.5s ease;
-}
-.route-line-2 {
-  top: 135px;
-  height: 6px;
-  opacity: 0.8;
+.view-selector {
+  margin-top: 15px;
 }

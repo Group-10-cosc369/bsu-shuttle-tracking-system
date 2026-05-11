@@ -1,13 +1,11 @@
 let shuttle = document.getElementById("shuttle");
+let shuttle2 = document.getElementById("shuttle2");
+
 let eta = document.getElementById("eta");
 let nextStop = document.getElementById("nextStop");
 let alertBox = document.getElementById("alertMessage");
 let logList = document.getElementById("logList");
 let statusText = document.getElementById("status");
-
-let shuttle2 = document.getElementById("shuttle2");
-let position2 = 50;
-let currentStopIndex2 = 1;
 
 let routes = {
   "Campus Loop": {
@@ -23,8 +21,13 @@ let routes = {
 let currentRoute = "Campus Loop";
 let stops = routes[currentRoute].stops;
 let stopPositions = routes[currentRoute].positions;
+
 let currentStopIndex = 0;
 let position = stopPositions[currentStopIndex];
+
+let currentStopIndex2 = 1;
+let position2 = 50;
+
 let moving = true;
 
 function moveShuttle() {
@@ -42,37 +45,24 @@ function moveShuttle() {
     position += 1;
   } else {
     currentStopIndex = nextIndex;
+    updateCapacity();
+    addLog("Capacity updated at " + stops[currentStopIndex] + ".");
   }
 
   shuttle.style.left = position + "px";
-
   nextStop.textContent = stops[nextIndex];
-  // Highlight next stop
-document.querySelectorAll(".stop").forEach(stop => {
-  stop.classList.remove("active-stop");
-});
-
-let allStops = document.querySelectorAll(".stop");
-
-allStops.forEach((stop, index) => {
-  stop.classList.remove("active-stop");
-
-  if (index < stops.length && index === nextIndex) {
-    stop.classList.add("active-stop");
-  }
-});
 
   let distance = Math.abs(targetPosition - position);
   let etaValue = Math.max(1, Math.ceil(distance / 120));
   eta.textContent = etaValue + " minutes";
 
   if (position === targetPosition) {
-  eta.textContent = "Arrived";
-  updateCapacity();
-  addLog("Capacity updated at " + stops[currentStopIndex] + ".");
-}
+    eta.textContent = "Arrived";
+  }
 
-  if (currentStopIndex === stops.length - 1) {
+  highlightNextStop(nextIndex);
+
+  if (currentStopIndex === stops.length - 1 && position === stopPositions[stops.length - 1]) {
     setTimeout(() => {
       currentStopIndex = 0;
       position = stopPositions[0];
@@ -81,45 +71,70 @@ allStops.forEach((stop, index) => {
   }
 }
 
-setInterval(moveShuttle, 80);
+function moveSecondShuttle() {
+  if (!moving || !shuttle2) return;
+
+  position2 += 1.5;
+
+  if (position2 > 760) {
+    position2 = 50;
+  }
+
+  shuttle2.style.left = position2 + "px";
+}
+
+function highlightNextStop(nextIndex) {
+  let allStops = document.querySelectorAll(".stop");
+
+  allStops.forEach(stop => {
+    stop.classList.remove("active-stop");
+  });
+
+  if (allStops[nextIndex]) {
+    allStops[nextIndex].classList.add("active-stop");
+  }
+}
 
 function sendAlert() {
   alertBox.textContent = "Shuttle delayed due to traffic.";
   statusText.textContent = "Delayed";
   addLog("Admin sent a service alert.");
+  updateLastUpdated("Service alert sent");
 }
 
 function clearAlert() {
   alertBox.textContent = "No current alerts.";
   statusText.textContent = "On Time";
   addLog("Alert cleared.");
+  updateLastUpdated("Alert cleared");
 }
 
 function updateRouteStatus() {
   statusText.textContent = "Route status updated by driver.";
   addLog("Driver updated route status.");
+  updateLastUpdated("Route status updated");
 }
 
 function reportIssue() {
   alertBox.textContent = "Driver reported a service issue.";
   statusText.textContent = "Issue Reported";
   addLog("Driver reported a service issue.");
+  updateLastUpdated("Service issue reported");
 }
 
-function addLog(message) {
-  let li = document.createElement("li");
-  li.textContent = message;
-  logList.appendChild(li);
-}
 function toggleMovement() {
   moving = !moving;
 
   if (moving) {
     addLog("Shuttle movement resumed.");
+    updateLastUpdated("Shuttle resumed");
   } else {
     addLog("Shuttle movement paused.");
+    updateLastUpdated("Shuttle paused");
   }
-}function changeRoute() {
+}
+
+function changeRoute() {
   let selectedRoute = document.getElementById("routeSelect").value;
 
   currentRoute = selectedRoute;
@@ -132,34 +147,71 @@ function toggleMovement() {
 
   document.getElementById("routeName").textContent = selectedRoute;
 
-  addLog("User switched to " + selectedRoute);
+  addLog("User switched to " + selectedRoute + ".");
+  updateLastUpdated("Route changed");
 
   if (selectedRoute === "Express Route") {
-    alertBox.textContent = "Express Route selected (fewer stops).";
+    alertBox.textContent = "Express Route selected. Fewer stops available.";
   } else {
     alertBox.textContent = "No current alerts.";
   }
 }
+
 function updateCapacity() {
   let occupiedSeats = Math.floor(Math.random() * 21);
   document.getElementById("capacity").textContent = occupiedSeats + " / 20 seats occupied";
 }
-function moveSecondShuttle() {
-  let nextIndex = currentStopIndex2 + 1;
 
-  if (nextIndex >= stops.length) {
-    nextIndex = 0;
-  }
-
-  let targetPosition = stopPositions[nextIndex];
-
-  if (position2 < targetPosition) {
-    position2 += 1.5; // slightly different speed
-  } else {
-    currentStopIndex2 = nextIndex;
-  }
-
-  shuttle2.style.left = position2 + "px";
+function addLog(message) {
+  let li = document.createElement("li");
+  li.textContent = message;
+  logList.appendChild(li);
 }
-setInterval(moveSecondShuttle, 80);
 
+function updateCurrentTime() {
+  let now = new Date();
+  document.getElementById("currentTime").textContent =
+    now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+
+function updateLastUpdated(message) {
+  let now = new Date();
+  document.getElementById("lastUpdated").textContent =
+    message + " at " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+setInterval(moveShuttle, 80);
+setInterval(moveSecondShuttle, 80);
+setInterval(updateCurrentTime, 1000);
+
+updateCurrentTime();
+updateLastUpdated("System started");
+function changeView() {
+  let selectedView = document.getElementById("viewSelect").value;
+
+  let userDashboard = document.querySelector(".user-dashboard");
+  let adminControls = document.getElementById("adminControls");
+  let driverControls = document.getElementById("driverControls");
+
+  // reset
+  userDashboard.style.display = "block";
+  adminControls.style.display = "block";
+  driverControls.style.display = "block";
+
+  if (selectedView === "user") {
+    adminControls.style.display = "none";
+    driverControls.style.display = "none";
+  }
+
+  if (selectedView === "admin") {
+    userDashboard.style.display = "none";
+    driverControls.style.display = "none";
+  }
+
+  if (selectedView === "driver") {
+    userDashboard.style.display = "none";
+    adminControls.style.display = "none";
+  }
+
+  addLog(selectedView + " interface selected.");
+}
